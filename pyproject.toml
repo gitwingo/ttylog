@@ -1,0 +1,45 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ttylog"
+version = "0.1.0"
+description = "Record terminal sessions as .cast files — trim idle gaps, export to standalone HTML, no account needed"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [
+  { name = "gitwingo", email = "gitwingo@users.noreply.github.com" }
+]
+keywords = ["terminal", "recording", "asciinema", "cast", "cli", "developer-tools", "screencast"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Operating System :: POSIX :: Linux",
+  "Operating System :: MacOS",
+  "Topic :: Utilities",
+  "Topic :: System :: Shells",
+]
+dependencies = [
+  "rich>=13.7.0",
+  "typer>=0.12.0",
+]
+
+[project.scripts]
+ttylog = "ttylog:app"
+
+[project.urls]
+Homepage      = "https://github.com/gitwingo/ttylog"
+Repository    = "https://github.com/gitwingo/ttylog"
+"Bug Tracker" = "https://github.com/gitwingo/ttylog/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["ttylog"]
